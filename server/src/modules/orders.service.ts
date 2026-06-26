@@ -285,7 +285,7 @@ export class OrdersService {
 
     let query = client
       .from('orders')
-      .select('*, parking_lots(lot_name, address, district), monthly_cards(title, cover_url)', { count: 'exact' })
+      .select('*, parking_lots(lot_name, address, district), monthly_cards(title, cover_url), buyer:users!orders_buyer_id_users_id_fk(id, phone, real_name), seller:users!orders_seller_id_users_id_fk(id, phone, real_name)', { count: 'exact' })
       .order('created_at', { ascending: false });
 
     if (params.buyerId) {
@@ -313,7 +313,7 @@ export class OrdersService {
 
     const { data, error } = await client
       .from('orders')
-      .select('*, parking_lots(*), monthly_cards(title, duration_months, available_start, available_end, description, price)')
+      .select('*, parking_lots(*), monthly_cards(title, duration_months, available_start, available_end, description, price, cover_url), buyer:users!orders_buyer_id_users_id_fk(id, phone, real_name), seller:users!orders_seller_id_users_id_fk(id, phone, real_name)')
       .eq('id', orderId)
       .maybeSingle();
 

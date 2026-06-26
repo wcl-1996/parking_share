@@ -9,7 +9,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import {
   MapPin, CreditCard, Phone, Clock, FileText, Car,
-  CheckLine, CircleAlert, Shield
+  CheckLine, CircleAlert, Shield, User
 } from 'lucide-react-taro'
 
 const ORDER_STATUS_MAP: Record<string, { label: string; className: string }> = {
@@ -38,13 +38,13 @@ export default function OrderDetail() {
 
   useEffect(() => {
     if (orderId) {
-      fetchOrderDetail(Number(orderId))
+      fetchOrderDetail(orderId)
     } else if (cardId && action === 'buy') {
       fetchCardDetail(Number(cardId))
     }
   }, [])
 
-  const fetchOrderDetail = async (id: number) => {
+  const fetchOrderDetail = async (id: string) => {
     try {
       const res = await Network.request({ url: `/api/orders/${id}` })
       console.log('[OrderDetail] fetchOrderDetail response:', res.data)
@@ -74,13 +74,18 @@ export default function OrderDetail() {
     }
   }
 
+  // 判断当前用户是否是卖家
+  const isSeller = () => {
+    const userId = Taro.getStorageSync('userId')
+    return order && order.seller_id === userId
+  }
+
   // 创建订单（购买）
   const handleCreateOrder = async () => {
     if (!plateNumber.trim()) {
       Taro.showToast({ title: '请输入车牌号', icon: 'none' })
       return
     }
-    // 贵A车牌校验
     if (!plateNumber.startsWith('贵A')) {
       Taro.showToast({ title: '请输入贵A开头的车牌号', icon: 'none' })
       return
@@ -89,6 +94,10 @@ export default function OrderDetail() {
     setSubmitting(true)
     try {
       const userId = Taro.getStorageSync('userId')
+      if (!userId) {
+        Taro.showToast({ title: '请先登录', icon: 'none' })
+        return
+      }
       const targetCardId = order?.card_id || card?.id
 
       const res = await Network.request({
@@ -106,10 +115,12 @@ export default function OrderDetail() {
         setOrder(result.data)
         setCard(null)
         Taro.showToast({ title: '下单成功', icon: 'success' })
+      } else {
+        Taro.showToast({ title: result?.msg || '下单失败', icon: 'none' })
       }
     } catch (err) {
       console.error('[OrderDetail] createOrder error:', err)
-      Taro.showToast({ title: '下单失败', icon: 'none' })
+      Taro.showToast({ title: '下单失败，请重试', icon: 'none' })
     } finally {
       setSubmitting(false)
     }
@@ -128,9 +139,7 @@ export default function OrderDetail() {
       console.log('[OrderDetail] pay response:', res.data)
       const result = res.data
       if (result?.code === 200) {
-        setOrder({ ...order, status: 'paid', pay_method: payMethod })
         Taro.showToast({ title: '支付成功', icon: 'success' })
-        // 刷新订单
         fetchOrderDetail(order.id)
       }
     } catch (err) {
@@ -141,7 +150,7 @@ export default function OrderDetail() {
     }
   }
 
-  // 卖家确认
+  // 卖家确认登记
   const handleConfirm = async () => {
     if (!order) return
     setSubmitting(true)
@@ -158,13 +167,11 @@ export default function OrderDetail() {
       }
     } catch (err) {
       console.error('[OrderDetail] confirm error:', err)
+      Taro.showToast({ title: '确认失败', icon: 'none' })
     } finally {
       setSubmitting(false)
     }
   }
-
-  // 调用 handleConfirm（卖家确认按钮）
-  const onConfirmClick = () => handleConfirm()
 
   // 买家确认使用
   const handleStartUse = async () => {
@@ -183,6 +190,7 @@ export default function OrderDetail() {
       }
     } catch (err) {
       console.error('[OrderDetail] startUse error:', err)
+      Taro.showToast({ title: '确认失败', icon: 'none' })
     } finally {
       setSubmitting(false)
     }
@@ -205,6 +213,7 @@ export default function OrderDetail() {
       }
     } catch (err) {
       console.error('[OrderDetail] cancel error:', err)
+      Taro.showToast({ title: '取消失败', icon: 'none' })
     } finally {
       setSubmitting(false)
     }
@@ -221,6 +230,8 @@ export default function OrderDetail() {
   const displayCard = order?.monthly_cards || card
   const displayLot = order?.parking_lots || card?.parking_lots
   const currentStatus = order?.status
+  const sellerView = isSeller()
+  const buyerInfo = order?.buyer
 
   return (
     <ScrollView scrollY className="min-h-full bg-gray-50 pb-6">
@@ -234,15 +245,49 @@ export default function OrderDetail() {
             {(currentStatus === 'in_use' || currentStatus === 'completed') && <CheckLine size={16} color="#3B82F6" className="mr-2" />}
             <AlertDescription>
               <Text className="text-sm">
-                {currentStatus === 'pending_payment' && '订单已创建，请尽快完成支付'}
-                {currentStatus === 'paid' && '已支付，等待卖家确认'}
-                {currentStatus === 'confirmed' && '卖家已确认，请在车场登记车牌后确认使用'}
+                {sellerView && currentStatus === 'pending_payment' && '买家已下单，等待买家完成支付'}
+                {!sellerView && currentStatus === 'pending_payment' && '订单已创建，请尽快完成支付'}
+                {sellerView && currentStatus === 'paid' && '买家已支付，请尽快登记车牌并确认'}
+                {!sellerView && currentStatus === 'paid' && '已支付，等待卖家确认登记'}
+                {sellerView && currentStatus === 'confirmed' && '已确认登记，等待买家确认使用'}
+                {!sellerView && currentStatus === 'confirmed' && '卖家已确认车牌登记，请确认是否可正常使用'}
                 {currentStatus === 'in_use' && '月卡使用中'}
                 {currentStatus === 'completed' && '订单已完成'}
                 {currentStatus === 'cancelled' && '订单已取消'}
               </Text>
             </AlertDescription>
           </Alert>
+        )}
+
+        {/* 卖家视角：买家信息卡片 */}
+        {sellerView && order && buyerInfo && (
+          <Card className="mb-3 border-blue-200 bg-blue-50">
+            <CardContent className="p-4">
+              <View className="flex flex-row items-center mb-3">
+                <User size={16} color="#2563EB" className="mr-2" />
+                <Text className="block text-sm font-semibold text-blue-800">买家信息</Text>
+              </View>
+              <View className="gap-2">
+                <View className="flex flex-row items-center">
+                  <Phone size={14} color="#2563EB" className="mr-2" />
+                  <Text className="block text-sm text-gray-600">联系电话: </Text>
+                  <Text className="block text-sm font-medium text-gray-900">{buyerInfo.phone}</Text>
+                </View>
+                <View className="flex flex-row items-center">
+                  <Car size={14} color="#2563EB" className="mr-2" />
+                  <Text className="block text-sm text-gray-600">车牌号码: </Text>
+                  <Text className="block text-sm font-bold text-blue-700">{order.plate_number}</Text>
+                </View>
+                {buyerInfo.real_name && (
+                  <View className="flex flex-row items-center">
+                    <User size={14} color="#2563EB" className="mr-2" />
+                    <Text className="block text-sm text-gray-600">买家姓名: </Text>
+                    <Text className="block text-sm font-medium text-gray-900">{buyerInfo.real_name}</Text>
+                  </View>
+                )}
+              </View>
+            </CardContent>
+          </Card>
         )}
 
         {/* 月卡信息 */}
@@ -274,8 +319,8 @@ export default function OrderDetail() {
           </Card>
         )}
 
-        {/* 车牌登记 - 购买时填写 */}
-        {(!order || currentStatus === 'pending_payment') && (
+        {/* 车牌登记 - 购买时填写（仅买家视角） */}
+        {!sellerView && (!order || currentStatus === 'pending_payment') && (
           <Card className="mb-3">
             <CardContent className="p-4">
               <View className="flex flex-row items-center mb-2">
@@ -308,8 +353,39 @@ export default function OrderDetail() {
           </Card>
         )}
 
-        {/* 车场登记方式 */}
-        {displayLot && (
+        {/* 卖家视角：停车场与登记信息 */}
+        {sellerView && displayLot && order && (
+          <Card className="mb-3">
+            <CardContent className="p-4">
+              <Text className="block text-sm font-semibold text-gray-800 mb-3">停车场与登记信息</Text>
+              <View className="gap-2">
+                <View className="flex flex-row items-center">
+                  <MapPin size={14} color="#6B7280" className="mr-2" />
+                  <Text className="block text-sm text-gray-600">车场: </Text>
+                  <Text className="block text-sm font-medium text-gray-900">{displayLot.lot_name}</Text>
+                </View>
+                <View className="flex flex-row items-center">
+                  <FileText size={14} color="#6B7280" className="mr-2" />
+                  <Text className="block text-sm text-gray-600">登记方式: </Text>
+                  <Text className="block text-sm text-gray-900">{displayLot.plate_registration_method}</Text>
+                </View>
+                {displayLot.plate_registration_note && (
+                  <View className="bg-amber-50 rounded-lg p-3 mt-1">
+                    <Text className="block text-xs text-amber-800">{displayLot.plate_registration_note}</Text>
+                  </View>
+                )}
+                <View className="flex flex-row items-center">
+                  <Phone size={14} color="#6B7280" className="mr-2" />
+                  <Text className="block text-sm text-gray-600">物业电话: </Text>
+                  <Text className="block text-sm text-blue-600">{displayLot.property_contact}</Text>
+                </View>
+              </View>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* 车场登记方式 - 买家视角 */}
+        {!sellerView && displayLot && (
           <Card className="mb-3">
             <CardContent className="p-4">
               <Text className="block text-sm font-medium text-gray-700 mb-2">车牌登记方式</Text>
@@ -330,8 +406,8 @@ export default function OrderDetail() {
           </Card>
         )}
 
-        {/* 支付方式 - 待支付时显示 */}
-        {order && currentStatus === 'pending_payment' && (
+        {/* 支付方式 - 待支付时显示（仅买家） */}
+        {!sellerView && order && currentStatus === 'pending_payment' && (
           <Card className="mb-3">
             <CardContent className="p-4">
               <Text className="block text-sm font-medium text-gray-700 mb-3">选择支付方式</Text>
@@ -379,6 +455,12 @@ export default function OrderDetail() {
                   <Text className="block text-xs text-gray-500">创建时间</Text>
                   <Text className="block text-xs text-gray-900">{order.created_at?.slice(0, 16)}</Text>
                 </View>
+                {order.start_date && order.end_date && (
+                  <View className="flex flex-row justify-between">
+                    <Text className="block text-xs text-gray-500">使用时间</Text>
+                    <Text className="block text-xs text-gray-900">{order.start_date} ~ {order.end_date}</Text>
+                  </View>
+                )}
                 {order.pay_method && (
                   <View className="flex flex-row justify-between">
                     <Text className="block text-xs text-gray-500">支付方式</Text>
@@ -400,8 +482,8 @@ export default function OrderDetail() {
           <Text className="block text-xs text-gray-400">交易资金由平台担保，请放心交易</Text>
         </View>
 
-        {/* 底部操作按钮 */}
-        {(!order || currentStatus === 'pending_payment') && !order?.id && card && (
+        {/* 底部操作按钮 - 买家视角 */}
+        {!sellerView && (!order || !order.id) && card && (
           <Button
             className="w-full bg-blue-600 text-white py-3 mt-4"
             onClick={handleCreateOrder}
@@ -411,7 +493,7 @@ export default function OrderDetail() {
           </Button>
         )}
 
-        {order && currentStatus === 'pending_payment' && (
+        {!sellerView && order && currentStatus === 'pending_payment' && (
           <View className="gap-2 mt-4">
             <Button
               className="w-full bg-blue-600 text-white py-3"
@@ -426,18 +508,7 @@ export default function OrderDetail() {
           </View>
         )}
 
-        {order && currentStatus === 'paid' && (
-          <View className="gap-2 mt-4">
-            <Button className="w-full bg-emerald-600 text-white py-3" onClick={onConfirmClick} disabled={submitting}>
-              {submitting ? '确认中...' : '确认月卡可用'}
-            </Button>
-            <Button variant="outline" className="w-full py-3" onClick={handleCancel} disabled={submitting}>
-              申请退款
-            </Button>
-          </View>
-        )}
-
-        {order && currentStatus === 'confirmed' && (
+        {!sellerView && order && currentStatus === 'confirmed' && (
           <Button
             className="w-full bg-blue-600 text-white py-3 mt-4"
             onClick={handleStartUse}
@@ -445,6 +516,22 @@ export default function OrderDetail() {
           >
             确认开始使用
           </Button>
+        )}
+
+        {/* 底部操作按钮 - 卖家视角 */}
+        {sellerView && order && currentStatus === 'paid' && (
+          <View className="gap-2 mt-4">
+            <Button
+              className="w-full bg-emerald-600 text-white py-3"
+              onClick={handleConfirm}
+              disabled={submitting}
+            >
+              {submitting ? '确认中...' : '已登记车牌，确认月卡可用'}
+            </Button>
+            <View className="bg-amber-50 rounded-lg p-3 mt-1">
+              <Text className="block text-xs text-amber-700">请在车场物业处登记买家车牌 {order.plate_number} 后，点击确认按钮</Text>
+            </View>
+          </View>
         )}
       </View>
     </ScrollView>
