@@ -53,7 +53,7 @@ export default function Auth() {
     <ScrollView scrollY className="min-h-full bg-gray-50 pb-6">
       <View className="px-4 pt-4">
         <Alert className="mb-4">
-          <Info size={16} color="#2563EB" className="mr-2" />
+          <Info size={16} color="#16A34A" className="mr-2" />
           <AlertDescription>
             <Text className="text-xs text-gray-600">
               实名认证用于保障交易安全，您的信息将被加密保存，不会对外公开。
@@ -65,7 +65,7 @@ export default function Auth() {
           <CardContent className="p-4">
             <Label className="mb-2">
               <View className="flex flex-row items-center">
-                <User size={14} color="#2563EB" className="mr-1" />
+                <User size={14} color="#16A34A" className="mr-1" />
                 <Text className="text-sm font-medium text-gray-700">真实姓名</Text>
               </View>
             </Label>
@@ -84,7 +84,7 @@ export default function Auth() {
           <CardContent className="p-4">
             <Label className="mb-2">
               <View className="flex flex-row items-center">
-                <FileText size={14} color="#2563EB" className="mr-1" />
+                <FileText size={14} color="#16A34A" className="mr-1" />
                 <Text className="text-sm font-medium text-gray-700">身份证号</Text>
               </View>
             </Label>
@@ -106,7 +106,7 @@ export default function Auth() {
         </View>
 
         <Button
-          className="w-full bg-blue-600 text-white py-3 mt-4"
+          className="w-full bg-green-600 text-white py-3 mt-4"
           onClick={handleSubmit}
           disabled={submitting}
         >

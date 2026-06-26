@@ -9,9 +9,9 @@ import { ClipboardList, MapPin, Clock, CreditCard, ChevronRight } from 'lucide-r
 
 const ORDER_STATUS_MAP: Record<string, { label: string; className: string }> = {
   pending_payment: { label: '待支付', className: 'bg-amber-50 text-amber-700' },
-  paid: { label: '已支付', className: 'bg-blue-50 text-blue-700' },
+  paid: { label: '已支付', className: 'bg-green-50 text-green-700' },
   confirmed: { label: '待使用', className: 'bg-emerald-50 text-emerald-700' },
-  in_use: { label: '使用中', className: 'bg-blue-100 text-blue-800' },
+  in_use: { label: '使用中', className: 'bg-green-100 text-green-800' },
   completed: { label: '已完成', className: 'bg-gray-100 text-gray-600' },
   cancelled: { label: '已取消', className: 'bg-red-50 text-red-700' },
   refunding: { label: '退款中', className: 'bg-orange-50 text-orange-700' },
@@ -122,8 +122,8 @@ export default function Orders() {
 
                     <View className="flex flex-row items-center justify-between mt-3 pt-3 border-t border-gray-100">
                       <View className="flex flex-row items-center">
-                        <CreditCard size={12} color="#2563EB" className="mr-1" />
-                        <Text className="block text-lg font-bold text-blue-600">{order.total_amount}元</Text>
+                        <CreditCard size={12} color="#16A34A" className="mr-1" />
+                        <Text className="block text-lg font-bold text-green-600">{order.total_amount}元</Text>
                       </View>
                       <View className="flex flex-row items-center">
                         <Clock size={12} color="#9CA3AF" className="mr-1" />

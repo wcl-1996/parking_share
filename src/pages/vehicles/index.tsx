@@ -122,14 +122,14 @@ export default function Vehicles() {
               <View className="flex flex-row flex-wrap gap-2 mb-3">
                 {Object.entries(VEHICLE_TYPE_MAP).map(([key, label]) => (
                   <View key={key} onClick={() => setVehicleType(key)}>
-                    <Badge variant={vehicleType === key ? 'default' : 'secondary'} className={vehicleType === key ? 'bg-blue-600 text-white' : ''}>
+                    <Badge variant={vehicleType === key ? 'default' : 'secondary'} className={vehicleType === key ? 'bg-green-600 text-white' : ''}>
                       <Text className="text-xs">{label}</Text>
                     </Badge>
                   </View>
                 ))}
               </View>
               <View className="flex flex-row gap-2">
-                <Button size="sm" className="bg-blue-600 text-white flex-1" onClick={handleAddVehicle} disabled={submitting}>
+                <Button size="sm" className="bg-green-600 text-white flex-1" onClick={handleAddVehicle} disabled={submitting}>
                   {submitting ? '添加中...' : '确认添加'}
                 </Button>
                 <Button size="sm" variant="outline" className="flex-1" onClick={() => setShowAdd(false)}>
@@ -139,7 +139,7 @@ export default function Vehicles() {
             </CardContent>
           </Card>
         ) : (
-          <Button className="w-full bg-blue-600 text-white mb-4" onClick={() => setShowAdd(true)}>
+          <Button className="w-full bg-green-600 text-white mb-4" onClick={() => setShowAdd(true)}>
             <Plus size={16} color="#fff" className="mr-1" />
             添加车辆
           </Button>
@@ -162,7 +162,7 @@ export default function Vehicles() {
                 <CardContent className="p-4">
                   <View className="flex flex-row items-center justify-between">
                     <View className="flex flex-row items-center">
-                      <Car size={20} color="#2563EB" className="mr-3" />
+                      <Car size={20} color="#16A34A" className="mr-3" />
                       <View>
                         <Text className="block text-base font-semibold text-gray-900">{v.plate_number}</Text>
                         <Badge variant="secondary" className="mt-1">

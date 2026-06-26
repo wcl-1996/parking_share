@@ -14,9 +14,9 @@ import {
 
 const ORDER_STATUS_MAP: Record<string, { label: string; className: string }> = {
   pending_payment: { label: '待支付', className: 'bg-amber-50 text-amber-700' },
-  paid: { label: '已支付', className: 'bg-blue-50 text-blue-700' },
+  paid: { label: '已支付', className: 'bg-green-50 text-green-700' },
   confirmed: { label: '待使用', className: 'bg-emerald-50 text-emerald-700' },
-  in_use: { label: '使用中', className: 'bg-blue-100 text-blue-800' },
+  in_use: { label: '使用中', className: 'bg-green-100 text-green-800' },
   completed: { label: '已完成', className: 'bg-gray-100 text-gray-600' },
   cancelled: { label: '已取消', className: 'bg-red-50 text-red-700' },
   refunding: { label: '退款中', className: 'bg-orange-50 text-orange-700' },
@@ -240,9 +240,9 @@ export default function OrderDetail() {
         {order && (
           <Alert className="mb-4">
             {currentStatus === 'pending_payment' && <CircleAlert size={16} color="#F59E0B" className="mr-2" />}
-            {currentStatus === 'paid' && <Clock size={16} color="#3B82F6" className="mr-2" />}
+            {currentStatus === 'paid' && <Clock size={16} color="#16A34A" className="mr-2" />}
             {currentStatus === 'confirmed' && <CheckLine size={16} color="#10B981" className="mr-2" />}
-            {(currentStatus === 'in_use' || currentStatus === 'completed') && <CheckLine size={16} color="#3B82F6" className="mr-2" />}
+            {(currentStatus === 'in_use' || currentStatus === 'completed') && <CheckLine size={16} color="#16A34A" className="mr-2" />}
             <AlertDescription>
               <Text className="text-sm">
                 {sellerView && currentStatus === 'pending_payment' && '买家已下单，等待买家完成支付'}
@@ -261,26 +261,26 @@ export default function OrderDetail() {
 
         {/* 卖家视角：买家信息卡片 */}
         {sellerView && order && buyerInfo && (
-          <Card className="mb-3 border-blue-200 bg-blue-50">
+          <Card className="mb-3 border-green-200 bg-green-50">
             <CardContent className="p-4">
               <View className="flex flex-row items-center mb-3">
-                <User size={16} color="#2563EB" className="mr-2" />
-                <Text className="block text-sm font-semibold text-blue-800">买家信息</Text>
+                <User size={16} color="#16A34A" className="mr-2" />
+                <Text className="block text-sm font-semibold text-green-800">买家信息</Text>
               </View>
               <View className="gap-2">
                 <View className="flex flex-row items-center">
-                  <Phone size={14} color="#2563EB" className="mr-2" />
+                  <Phone size={14} color="#16A34A" className="mr-2" />
                   <Text className="block text-sm text-gray-600">联系电话: </Text>
                   <Text className="block text-sm font-medium text-gray-900">{buyerInfo.phone}</Text>
                 </View>
                 <View className="flex flex-row items-center">
-                  <Car size={14} color="#2563EB" className="mr-2" />
+                  <Car size={14} color="#16A34A" className="mr-2" />
                   <Text className="block text-sm text-gray-600">车牌号码: </Text>
-                  <Text className="block text-sm font-bold text-blue-700">{order.plate_number}</Text>
+                  <Text className="block text-sm font-bold text-green-700">{order.plate_number}</Text>
                 </View>
                 {buyerInfo.real_name && (
                   <View className="flex flex-row items-center">
-                    <User size={14} color="#2563EB" className="mr-2" />
+                    <User size={14} color="#16A34A" className="mr-2" />
                     <Text className="block text-sm text-gray-600">买家姓名: </Text>
                     <Text className="block text-sm font-medium text-gray-900">{buyerInfo.real_name}</Text>
                   </View>
@@ -310,8 +310,8 @@ export default function OrderDetail() {
               )}
               <View className="flex flex-row items-center justify-between mt-3 pt-3 border-t border-gray-100">
                 <View className="flex flex-row items-center">
-                  <CreditCard size={14} color="#2563EB" className="mr-1" />
-                  <Text className="block text-lg font-bold text-blue-600">{displayCard.price}元</Text>
+                  <CreditCard size={14} color="#16A34A" className="mr-1" />
+                  <Text className="block text-lg font-bold text-green-600">{displayCard.price}元</Text>
                 </View>
                 <Text className="block text-sm text-gray-500">{displayCard.available_start} ~ {displayCard.available_end}</Text>
               </View>
@@ -324,7 +324,7 @@ export default function OrderDetail() {
           <Card className="mb-3">
             <CardContent className="p-4">
               <View className="flex flex-row items-center mb-2">
-                <Car size={16} color="#2563EB" className="mr-2" />
+                <Car size={16} color="#16A34A" className="mr-2" />
                 <Text className="block text-sm font-medium text-gray-700">车牌号码</Text>
               </View>
               <View className="bg-gray-50 rounded-lg px-3 py-2">
@@ -345,7 +345,7 @@ export default function OrderDetail() {
           <Card className="mb-3">
             <CardContent className="p-4">
               <View className="flex flex-row items-center">
-                <Car size={16} color="#2563EB" className="mr-2" />
+                <Car size={16} color="#16A34A" className="mr-2" />
                 <Text className="block text-sm font-medium text-gray-700">车牌号码: </Text>
                 <Text className="block text-sm font-bold text-gray-900">{order.plate_number}</Text>
               </View>
@@ -377,7 +377,7 @@ export default function OrderDetail() {
                 <View className="flex flex-row items-center">
                   <Phone size={14} color="#6B7280" className="mr-2" />
                   <Text className="block text-sm text-gray-600">物业电话: </Text>
-                  <Text className="block text-sm text-blue-600">{displayLot.property_contact}</Text>
+                  <Text className="block text-sm text-green-600">{displayLot.property_contact}</Text>
                 </View>
               </View>
             </CardContent>
@@ -394,13 +394,13 @@ export default function OrderDetail() {
                 <Text className="block text-sm text-gray-600">{displayLot.plate_registration_method}</Text>
               </View>
               {displayLot.plate_registration_note && (
-                <View className="bg-blue-50 rounded-lg p-3 mt-2">
-                  <Text className="block text-xs text-blue-800">{displayLot.plate_registration_note}</Text>
+                <View className="bg-green-50 rounded-lg p-3 mt-2">
+                  <Text className="block text-xs text-green-800">{displayLot.plate_registration_note}</Text>
                 </View>
               )}
               <View className="flex flex-row items-center mt-2">
                 <Phone size={14} color="#6B7280" className="mr-2" />
-                <Text className="block text-sm text-blue-600">{displayLot.property_contact}</Text>
+                <Text className="block text-sm text-green-600">{displayLot.property_contact}</Text>
               </View>
             </CardContent>
           </Card>
@@ -426,15 +426,15 @@ export default function OrderDetail() {
                 </View>
                 <View
                   className={`flex flex-row items-center p-3 rounded-lg border ${
-                    payMethod === 'alipay' ? 'border-blue-500 bg-blue-50' : 'border-gray-200'
+                    payMethod === 'alipay' ? 'border-green-500 bg-green-50' : 'border-gray-200'
                   }`}
                   onClick={() => setPayMethod('alipay')}
                 >
-                  <View className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center mr-3">
+                  <View className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center mr-3">
                     <Text className="block text-white text-xs font-bold">支</Text>
                   </View>
                   <Text className="block text-sm font-medium text-gray-700">支付宝</Text>
-                  {payMethod === 'alipay' && <CheckLine size={18} color="#2563EB" className="ml-auto" />}
+                  {payMethod === 'alipay' && <CheckLine size={18} color="#16A34A" className="ml-auto" />}
                 </View>
               </View>
             </CardContent>
@@ -469,7 +469,7 @@ export default function OrderDetail() {
                 )}
                 <View className="flex flex-row justify-between">
                   <Text className="block text-xs text-gray-500">金额</Text>
-                  <Text className="block text-xs font-bold text-blue-600">{order.total_amount}元</Text>
+                  <Text className="block text-xs font-bold text-green-600">{order.total_amount}元</Text>
                 </View>
               </View>
             </CardContent>
@@ -485,7 +485,7 @@ export default function OrderDetail() {
         {/* 底部操作按钮 - 买家视角 */}
         {!sellerView && (!order || !order.id) && card && (
           <Button
-            className="w-full bg-blue-600 text-white py-3 mt-4"
+            className="w-full bg-green-600 text-white py-3 mt-4"
             onClick={handleCreateOrder}
             disabled={submitting}
           >
@@ -496,7 +496,7 @@ export default function OrderDetail() {
         {!sellerView && order && currentStatus === 'pending_payment' && (
           <View className="gap-2 mt-4">
             <Button
-              className="w-full bg-blue-600 text-white py-3"
+              className="w-full bg-green-600 text-white py-3"
               onClick={handlePay}
               disabled={submitting}
             >
@@ -510,7 +510,7 @@ export default function OrderDetail() {
 
         {!sellerView && order && currentStatus === 'confirmed' && (
           <Button
-            className="w-full bg-blue-600 text-white py-3 mt-4"
+            className="w-full bg-green-600 text-white py-3 mt-4"
             onClick={handleStartUse}
             disabled={submitting}
           >

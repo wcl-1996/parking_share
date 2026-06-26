@@ -6,11 +6,10 @@
 ## 2. 配色方案
 | 角色 | Tailwind 类名 | 色值 |
 |------|---------------|------|
-| 主色 | `bg-blue-600` / `text-blue-600` | #2563EB |
-| 主色浅 | `bg-blue-50` / `text-blue-700` | #EFF6FF / #1D4ED8 |
-| 辅色(成功) | `bg-emerald-600` / `text-emerald-600` | #059669 |
-| 辅色浅 | `bg-emerald-50` / `text-emerald-700` | #ECFDF5 / #047857 |
-| 警示 | `bg-red-600` / `text-red-600` | #DC2626 |
+| 主色 | `bg-green-600` / `text-green-600` | #16A34A |
+| 主色浅 | `bg-green-50` / `text-green-700` | #F0FDF4 / #15803D |
+| 主色中 | `bg-green-100` / `text-green-800` | #DCFCE7 / #166534 |
+| 辅色(警示) | `bg-red-600` / `text-red-600` | #DC2626 |
 | 背景 | `bg-white` / `bg-gray-50` | #FFF / #F9FAFB |
 | 文字主 | `text-gray-900` | #111827 |
 | 文字辅 | `text-gray-500` | #6B7280 |
@@ -22,7 +21,7 @@
 - 区块标题：`text-lg font-semibold text-gray-900`
 - 正文：`text-sm text-gray-700`
 - 辅助文字：`text-xs text-gray-500`
-- 价格：`text-2xl font-bold text-blue-600`
+- 价格：`text-2xl font-bold text-green-600`
 
 ## 4. 间距系统
 - 页面水平内边距：`px-4`
@@ -43,12 +42,12 @@
 
 ## 7. 导航结构
 ### TabBar（4 个标签页）
-| Tab | 页面路径 | 文字 | 图标 |
-|-----|---------|------|------|
-| 首页 | pages/index/index | 首页 | house |
-| 月卡 | pages/cards/index | 月卡 | credit-card |
-| 订单 | pages/orders/index | 订单 | clipboard-list |
-| 我的 | pages/profile/index | 我的 | user |
+| Tab | 页面路径 | 文字 | 图标 | 选中色 |
+|-----|---------|------|------|--------|
+| 首页 | pages/index/index | 首页 | house | #16A34A |
+| 月卡 | pages/cards/index | 月卡 | credit-card | #16A34A |
+| 订单 | pages/orders/index | 订单 | clipboard-list | #16A34A |
+| 我的 | pages/profile/index | 我的 | user | #16A34A |
 
 ### 子页面
 | 页面 | 路径 | 入口 |
@@ -64,8 +63,8 @@
 - 加载态：使用 `Skeleton` 组件
 - 订单状态标签：Badge 组件，各状态对应颜色
   - 待登记：`bg-amber-50 text-amber-700`
-  - 待确认：`bg-blue-50 text-blue-700`
-  - 使用中：`bg-emerald-50 text-emerald-700`
+  - 待确认：`bg-green-50 text-green-700`
+  - 使用中：`bg-green-100 text-green-800`
   - 已完成：`bg-gray-100 text-gray-600`
   - 退款中/已退款：`bg-red-50 text-red-700`
 

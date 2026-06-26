@@ -9,7 +9,7 @@ import { Plus, CreditCard, MapPin, Clock, Pencil } from 'lucide-react-taro'
 
 const STATUS_MAP: Record<string, { label: string; className: string }> = {
   active: { label: '在售中', className: 'bg-emerald-50 text-emerald-700' },
-  sold: { label: '已售出', className: 'bg-blue-50 text-blue-700' },
+  sold: { label: '已售出', className: 'bg-green-50 text-green-700' },
   expired: { label: '已过期', className: 'bg-gray-100 text-gray-500' },
   offline: { label: '已下架', className: 'bg-red-50 text-red-700' },
 }
@@ -96,7 +96,7 @@ export default function MyCards() {
       {/* 顶部操作栏 */}
       <View className="bg-white px-4 py-3 flex flex-row items-center justify-between">
         <Text className="block text-base font-semibold text-gray-900">我的月卡</Text>
-        <Button size="sm" className="bg-blue-600 text-white" onClick={handlePublish}>
+        <Button size="sm" className="bg-green-600 text-white" onClick={handlePublish}>
           <Plus size={16} color="#fff" className="mr-1" />
           发布月卡
         </Button>
@@ -112,7 +112,7 @@ export default function MyCards() {
           <View className="flex items-center justify-center py-20">
             <CreditCard size={48} color="#D1D5DB" className="mb-3" />
             <Text className="block text-gray-400 text-sm mb-4">还没有发布月卡</Text>
-            <Button className="bg-blue-600 text-white" onClick={handlePublish}>
+            <Button className="bg-green-600 text-white" onClick={handlePublish}>
               <Plus size={16} color="#fff" className="mr-1" />
               发布第一张月卡
             </Button>
@@ -146,7 +146,7 @@ export default function MyCards() {
                         </View>
                       </View>
                       <View className="flex flex-col items-end">
-                        <Text className="block text-lg font-bold text-blue-600">{card.price}元</Text>
+                        <Text className="block text-lg font-bold text-green-600">{card.price}元</Text>
                         <Text className="block text-xs text-gray-400">{card.duration_months}个月</Text>
                       </View>
                     </View>
@@ -166,7 +166,7 @@ export default function MyCards() {
                         variant="outline"
                         onClick={() => Taro.navigateTo({ url: `/pages/publish/index?id=${card.id}` })}
                       >
-                        <Pencil size={14} color="#2563EB" className="mr-1" />
+                        <Pencil size={14} color="#16A34A" className="mr-1" />
                         编辑
                       </Button>
                     </View>

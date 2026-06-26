@@ -146,7 +146,7 @@ export default function Publish() {
           <CardContent className="p-4">
             <Label className="mb-2">
               <View className="flex flex-row items-center">
-                <MapPin size={14} color="#2563EB" className="mr-1" />
+                <MapPin size={14} color="#16A34A" className="mr-1" />
                 <Text className="text-sm font-medium text-gray-700">选择车场</Text>
               </View>
             </Label>
@@ -156,7 +156,7 @@ export default function Publish() {
                   <View
                     key={lot.id}
                     className={`p-2 rounded-lg border ${
-                      selectedLotId === lot.id ? 'border-blue-600 bg-blue-50' : 'border-gray-200 bg-white'
+                      selectedLotId === lot.id ? 'border-green-600 bg-green-50' : 'border-gray-200 bg-white'
                     }`}
                     onClick={() => setSelectedLotId(lot.id)}
                   >
@@ -174,7 +174,7 @@ export default function Publish() {
           <CardContent className="p-4">
             <Label className="mb-2">
               <View className="flex flex-row items-center">
-                <FileText size={14} color="#2563EB" className="mr-1" />
+                <FileText size={14} color="#16A34A" className="mr-1" />
                 <Text className="text-sm font-medium text-gray-700">月卡标题</Text>
               </View>
             </Label>
@@ -196,7 +196,7 @@ export default function Publish() {
               <View className="flex-1">
                 <Label className="mb-2">
                   <View className="flex flex-row items-center">
-                    <CreditCard size={14} color="#2563EB" className="mr-1" />
+                    <CreditCard size={14} color="#16A34A" className="mr-1" />
                     <Text className="text-sm font-medium text-gray-700">共享价格(元)</Text>
                   </View>
                 </Label>
@@ -233,7 +233,7 @@ export default function Publish() {
           <CardContent className="p-4">
             <Label className="mb-2">
               <View className="flex flex-row items-center">
-                <Calendar size={14} color="#2563EB" className="mr-1" />
+                <Calendar size={14} color="#16A34A" className="mr-1" />
                 <Text className="text-sm font-medium text-gray-700">可用月份</Text>
               </View>
             </Label>
@@ -284,7 +284,7 @@ export default function Publish() {
 
         {/* 提交按钮 */}
         <Button
-          className="w-full bg-blue-600 text-white py-3"
+          className="w-full bg-green-600 text-white py-3"
           onClick={handleSubmit}
           disabled={submitting}
         >

@@ -94,11 +94,11 @@ export default function LotDetail() {
         <CardContent className="p-4">
           <View className="flex flex-row items-center justify-between">
             <View className="flex flex-row items-center">
-              <CreditCard size={18} color="#2563EB" className="mr-2" />
+              <CreditCard size={18} color="#16A34A" className="mr-2" />
               <Text className="block text-sm font-medium text-gray-700">参考月租价格</Text>
             </View>
             <View className="flex flex-row items-baseline">
-              <Text className="block text-xl font-bold text-blue-600">{lot.monthly_ref_price_min}</Text>
+              <Text className="block text-xl font-bold text-green-600">{lot.monthly_ref_price_min}</Text>
               <Text className="block text-sm text-gray-400"> - {lot.monthly_ref_price_max} 元/月</Text>
             </View>
           </View>
@@ -114,8 +114,8 @@ export default function LotDetail() {
             <Text className="block text-sm text-gray-600">{lot.plate_registration_method}</Text>
           </View>
           {lot.plate_registration_note && (
-            <View className="bg-blue-50 rounded-lg p-3 mt-2">
-              <Text className="block text-xs text-blue-800">{lot.plate_registration_note}</Text>
+            <View className="bg-green-50 rounded-lg p-3 mt-2">
+              <Text className="block text-xs text-green-800">{lot.plate_registration_note}</Text>
             </View>
           )}
         </CardContent>
@@ -126,12 +126,12 @@ export default function LotDetail() {
         <CardContent className="p-4">
           <View className="flex flex-row items-center justify-between">
             <View className="flex flex-row items-center">
-              <Phone size={18} color="#2563EB" className="mr-2" />
+              <Phone size={18} color="#16A34A" className="mr-2" />
               <Text className="block text-sm font-medium text-gray-700">物业联系方式</Text>
             </View>
             <View className="flex flex-row items-center">
-              <Text className="block text-sm text-blue-600 mr-2">{lot.property_contact}</Text>
-              <Phone size={14} color="#2563EB" />
+              <Text className="block text-sm text-green-600 mr-2">{lot.property_contact}</Text>
+              <Phone size={14} color="#16A34A" />
             </View>
           </View>
         </CardContent>
@@ -162,10 +162,10 @@ export default function LotDetail() {
                       )}
                     </View>
                     <View className="flex flex-col items-end">
-                      <Text className="block text-lg font-bold text-blue-600">{card.price}元</Text>
+                      <Text className="block text-lg font-bold text-green-600">{card.price}元</Text>
                       <Button
                         size="sm"
-                        className="bg-blue-600 text-white mt-2"
+                        className="bg-green-600 text-white mt-2"
                         onClick={() => handleBuyCard(card.id)}
                       >
                         购买

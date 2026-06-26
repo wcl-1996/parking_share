@@ -96,8 +96,8 @@ export default function Profile() {
       <Card className="mx-4 mt-4">
         <CardContent className="p-4">
           <View className="flex flex-row items-center">
-            <View className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center">
-              <User size={28} color="#2563EB" />
+            <View className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
+              <User size={28} color="#16A34A" />
             </View>
             <View className="flex-1 ml-3">
               <View className="flex flex-row items-center gap-2">
@@ -118,7 +118,7 @@ export default function Profile() {
               </View>
             </View>
             {!userInfo?.real_name && (
-              <Button size="sm" className="bg-blue-600 text-white" onClick={handleRealName}>
+              <Button size="sm" className="bg-green-600 text-white" onClick={handleRealName}>
                 去认证
               </Button>
             )}
@@ -131,7 +131,7 @@ export default function Profile() {
         <CardContent className="p-4">
           <View className="flex flex-row items-center justify-between mb-2" onClick={handleManageVehicles}>
             <View className="flex flex-row items-center">
-              <Car size={16} color="#2563EB" className="mr-2" />
+              <Car size={16} color="#16A34A" className="mr-2" />
               <Text className="block text-sm font-medium text-gray-700">我的车牌</Text>
             </View>
             <View className="flex flex-row items-center">

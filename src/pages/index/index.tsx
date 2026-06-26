@@ -77,7 +77,7 @@ export default function Index() {
               onConfirm={handleSearch}
             />
           </View>
-          <Button size="sm" className="bg-blue-600 text-white" onClick={handleSearch}>
+          <Button size="sm" className="bg-green-600 text-white" onClick={handleSearch}>
             <Search size={16} color="#fff" />
           </Button>
           <Button size="sm" variant="outline" onClick={() => setShowFilter(!showFilter)}>
@@ -91,7 +91,7 @@ export default function Index() {
             <View key={d} className="inline-block" style={{ flexShrink: 0 }} onClick={() => setDistrict(d)}>
               <Badge
                 variant={district === d ? 'default' : 'secondary'}
-                className={district === d ? 'bg-blue-600 text-white' : ''}
+                className={district === d ? 'bg-green-600 text-white' : ''}
               >
                 <Text className="text-xs">{d}</Text>
               </Badge>
@@ -106,7 +106,7 @@ export default function Index() {
               <View key={t.value} onClick={() => setLotType(t.value)}>
                 <Badge
                   variant={lotType === t.value ? 'default' : 'secondary'}
-                  className={lotType === t.value ? 'bg-blue-600 text-white' : ''}
+                  className={lotType === t.value ? 'bg-green-600 text-white' : ''}
                 >
                   <Text className="text-xs">{t.label}</Text>
                 </Badge>
@@ -156,7 +156,7 @@ export default function Index() {
                     <View className="flex flex-col items-end">
                       <Text className="block text-xs text-gray-400">参考月价</Text>
                       <View className="flex flex-row items-baseline">
-                        <Text className="block text-lg font-bold text-blue-600">{lot.monthly_ref_price_min}</Text>
+                        <Text className="block text-lg font-bold text-green-600">{lot.monthly_ref_price_min}</Text>
                         <Text className="block text-xs text-gray-400">-{lot.monthly_ref_price_max}元</Text>
                       </View>
                       {lot.plate_registration_method && (
